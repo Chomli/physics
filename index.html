@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — Мой сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 24px;
+            background: #f5f6fa;
+            color: #333;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            border: 2px solid transparent;
+        }
+
+        .links a:hover {
+            background: #667eea;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .links a .icon {
+            font-size: 24px;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .links a {
+                font-size: 16px;
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Мой сайт</h1>
+        <p class="subtitle">Материалы для учителя и учеников</p>
+
+        <nav class="links">
+            <a href="prompts.html">
+                <span class="icon">💡</span>
+                Промты (для учителя)
+            </a>
+            <a href="check-tests.html">
+                <span class="icon">✅</span>
+                Проверка тестов
+            </a>
+            <a href="test-results.html">
+                <span class="icon">📊</span>
+                Результаты тестов
+            </a>
+            <a href="homework.html">
+                <span class="icon">📝</span>
+                Домашние задания
+            </a>
+            <a href="other.html">
+                <span class="icon">🔧</span>
+                Прочее
+            </a>
+        </nav>
+
+        <footer>© 2025 Мой сайт</footer>
+    </div>
+</body>
+</html>
