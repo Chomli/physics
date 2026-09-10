@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Промты (для учителя)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 16px;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 24px; }
+            .card-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .copy-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← На главную</a>
+        <h1>💡 Промты (для учителя)</h1>
+
+        <!-- Промт 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Промт 1 — Результат теста (краткий)</div>
+                <button class="copy-btn" onclick="copyText('prompt1', this)">
+                    📋 Копировать
+                </button>
+            </div>
+            <textarea id="prompt1" readonly>верни результат теста в виде фамилия имя, номер варианта (от 1 до 4), цифра - буква</textarea>
+        </div>
+
+        <!-- Промт 2 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Промт 2 — Результаты теста (JSON)</div>
+                <button class="copy-btn" onclick="copyText('prompt2', this)">
+                    📋 Копировать
+                </button>
+            </div>
+            <textarea id="prompt2" readonly>верни результаты теста в виде json по шаблону
+json{
+results:[
+{
+"fi": "Иванов Иван",
+"class": "10a",
+"variant": "1",
+"answers": "ABACD",
+},
+{
+"fi": "Петров Генри",
+"class": "10a",
+"variant": "2",
+"answers": "BBACD",
+},
+...
+]
+}
+
+вариант это цифра от 1 до 4 в строке справа от класса</textarea>
+        </div>
+    </div>
+
+    <script>
+        function copyText(id, btn) {
+            const textarea = document.getElementById(id);
+            const text = textarea.value;
+
+            // Современный способ
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showCopied(btn));
+            } else {
+                // Резервный способ для старых браузеров / http
+                textarea.removeAttribute('readonly');
+                textarea.select();
+                textarea.setSelectionRange(0, 999999);
+                try {
+                    document.execCommand('copy');
+                    showCopied(btn);
+                } catch (e) {
+                    alert('Не удалось скопировать. Выделите текст вручную.');
+                }
+                textarea.setAttribute('readonly', 'readonly');
+                window.getSelection().removeAllRanges();
+            }
+        }
+
+        function showCopied(btn) {
+            const original = btn.innerHTML;
+            btn.classList.add('copied');
+            btn.innerHTML = '✅ Скопировано';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = original;
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
